@@ -1,0 +1,226 @@
+{
+  "week_of": "2026-12-04",
+  "chart_sources_used": 3,
+  "top_songs": [
+    {
+      "key": "all i want for christmas is you \u2014 mariah carey",
+      "title": "All I Want for Christmas Is You",
+      "artist": "Mariah Carey",
+      "total_score": 300.0,
+      "source_count": 3,
+      "coverage": "3/3 sources",
+      "search_interest": null
+    },
+    {
+      "key": "jingle bell rock \u2014 bobby helms",
+      "title": "Jingle Bell Rock",
+      "artist": "Bobby Helms",
+      "total_score": 276.0,
+      "source_count": 3,
+      "coverage": "3/3 sources",
+      "search_interest": null
+    },
+    {
+      "key": "underneath the tree \u2014 kelly clarkson",
+      "title": "Underneath the Tree",
+      "artist": "Kelly Clarkson",
+      "total_score": 258.0,
+      "source_count": 3,
+      "coverage": "3/3 sources",
+      "search_interest": null
+    },
+    {
+      "key": "the cure \u2014 olivia rodrigo",
+      "title": "the cure",
+      "artist": "Olivia Rodrigo",
+      "total_score": 236.0,
+      "source_count": 3,
+      "coverage": "3/3 sources",
+      "search_interest": null
+    },
+    {
+      "key": "santa tell me \u2014 ariana grande",
+      "title": "Santa Tell Me",
+      "artist": "Ariana Grande",
+      "total_score": 234.0,
+      "source_count": 3,
+      "coverage": "3/3 sources",
+      "search_interest": null
+    },
+    {
+      "key": "sleigh ride \u2014 the ronettes",
+      "title": "Sleigh Ride",
+      "artist": "The Ronettes",
+      "total_score": 222.0,
+      "source_count": 3,
+      "coverage": "3/3 sources",
+      "search_interest": null
+    },
+    {
+      "key": "it's the most wonderful time of the year \u2014 andy williams",
+      "title": "It's the Most Wonderful Time of the Year",
+      "artist": "Andy Williams",
+      "total_score": 218.0,
+      "source_count": 3,
+      "coverage": "3/3 sources",
+      "search_interest": null
+    },
+    {
+      "key": "choosin' texas \u2014 ella langley",
+      "title": "Choosin' Texas",
+      "artist": "Ella Langley",
+      "total_score": 216.0,
+      "source_count": 3,
+      "coverage": "3/3 sources",
+      "search_interest": null
+    },
+    {
+      "key": "let it snow! let it snow! let it snow! \u2014 dean martin",
+      "title": "Let It Snow! Let It Snow! Let It Snow!",
+      "artist": "Dean Martin",
+      "total_score": 206.0,
+      "source_count": 3,
+      "coverage": "3/3 sources",
+      "search_interest": null
+    },
+    {
+      "key": "stop the wedding! \u2014 ashe",
+      "title": "Stop The Wedding!",
+      "artist": "Ashe",
+      "total_score": 204.0,
+      "source_count": 3,
+      "coverage": "3/3 sources",
+      "search_interest": null
+    }
+  ],
+  "top_artists": [
+    {
+      "artist": "Olivia Rodrigo",
+      "total_score": 436.0,
+      "appearances": 6
+    },
+    {
+      "artist": "Mariah Carey",
+      "total_score": 300.0,
+      "appearances": 3
+    },
+    {
+      "artist": "Bobby Helms",
+      "total_score": 276.0,
+      "appearances": 3
+    },
+    {
+      "artist": "Wham!",
+      "total_score": 276.0,
+      "appearances": 3
+    },
+    {
+      "artist": "Brenda Lee",
+      "total_score": 272.0,
+      "appearances": 3
+    },
+    {
+      "artist": "Ella Langley",
+      "total_score": 268.0,
+      "appearances": 4
+    },
+    {
+      "artist": "Kelly Clarkson",
+      "total_score": 258.0,
+      "appearances": 3
+    },
+    {
+      "artist": "Lil Baby",
+      "total_score": 246.0,
+      "appearances": 5
+    },
+    {
+      "artist": "Ariana Grande",
+      "total_score": 244.0,
+      "appearances": 4
+    },
+    {
+      "artist": "The Ronettes",
+      "total_score": 222.0,
+      "appearances": 3
+    }
+  ],
+  "top_genres": [
+    {
+      "genre": "Hip-Hop/Rap",
+      "total_score": 700.0,
+      "track_count": 16
+    },
+    {
+      "genre": "Holiday",
+      "total_score": 612.0,
+      "track_count": 9
+    },
+    {
+      "genre": "Music",
+      "total_score": 422.0,
+      "track_count": 9
+    },
+    {
+      "genre": "Country",
+      "total_score": 408.0,
+      "track_count": 8
+    },
+    {
+      "genre": "Pop",
+      "total_score": 268.0,
+      "track_count": 5
+    }
+  ],
+  "breakout_picks": [
+    {
+      "title": "The Christmas Song (Merry Christmas To You) - Remastered 1999",
+      "artist": "Nat King Cole",
+      "score": 76.0
+    },
+    {
+      "title": "nothing",
+      "artist": "Steve Lacy",
+      "score": 56.00000000000001
+    },
+    {
+      "title": "It's Beginning to Look a Lot Like Christmas (w/ The Fontane Sisters , Mitchell Ayres & His Orchestra )",
+      "artist": "Perry Como",
+      "score": 50.0
+    },
+    {
+      "title": "Run Rudolph Run - Single Version",
+      "artist": "Chuck Berry",
+      "score": 46.0
+    },
+    {
+      "title": "Willing and Able",
+      "artist": "Noah Kahan",
+      "score": 40.0
+    }
+  ],
+  "song_of_week": {
+    "key": "all i want for christmas is you \u2014 mariah carey",
+    "title": "All I Want for Christmas Is You",
+    "artist": "Mariah Carey",
+    "total_score": 300.0,
+    "source_count": 3,
+    "coverage": "3/3 sources",
+    "search_interest": null
+  },
+  "artist_of_week": {
+    "artist": "Olivia Rodrigo",
+    "total_score": 436.0,
+    "appearances": 6
+  },
+  "genre_of_week": {
+    "genre": "Hip-Hop/Rap",
+    "total_score": 700.0,
+    "track_count": 16
+  },
+  "one_to_watch": {
+    "title": "The Christmas Song (Merry Christmas To You) - Remastered 1999",
+    "artist": "Nat King Cole",
+    "score": 76.0
+  }
+}
