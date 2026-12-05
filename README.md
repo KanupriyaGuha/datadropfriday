@@ -24,7 +24,7 @@ Billboard Hot 100   ──┘
 
 **Scoring logic:** Each source ranks songs 1–50. Score = `((max_rank - rank + 1) / max_rank) * 100`. Songs appearing across multiple sources score higher — meaning results reflect genuine cross-platform consensus, not a single chart's bias.
 
-**Breakout detection:** Songs in Spotify US but not in Spotify Global = trending domestically before going global. This surfaces the "One to Watch" each week.
+**Crossover analysis:** Songs in Spotify US but not Spotify Global are tracked as candidates. The cohort analysis checks whether they enter the Global Top 50 later; a US-only appearance by itself is not a prediction of a hit.
 
 ---
 
@@ -51,6 +51,7 @@ Every Friday post covers 5 data points:
 | Spotify US Daily | kworb.net scraper | None |
 | Billboard Hot 100 | billboard.py | None |
 | Google Trends | pytrends | None |
+| Recording metadata | MusicBrainz high-confidence recording search; Apple Music feed dates where available | None |
 
 No API keys required for any source.
 
@@ -76,6 +77,9 @@ python pipeline.py
 ```
 
 Outputs saved to `outputs/`:
+- `crossover_analysis_YYYY-MM-DD.json` — weekly cohort, persistence, and multi-track artist-week summaries
+- `crossover_candidates_YYYY-MM-DD.csv` — snapshot-based candidate audit
+- `crossover_track_history_candidates_YYYY-MM-DD.csv` — longer history candidates when Spotify IDs are available
 - `top_songs_YYYY-MM-DD.png` + `top_songs_latest.png`
 - `top_artists_YYYY-MM-DD.png` + `top_artists_latest.png`
 - `weekly_summary_YYYY-MM-DD.png` + `weekly_summary_latest.png`
@@ -90,8 +94,17 @@ datadropfriday/
 ├── pipeline.py          ← main pipeline (run every Thursday)
 ├── data/                ← raw weekly CSVs (gitignored)
 ├── outputs/             ← generated PNGs + JSON (gitignored)
+├── analyze_crossover.py ← reruns the US-to-global cohort
+├── backfill_spotify_history.py ← refreshes Kworb history by Spotify track ID
 └── venv/                ← Python virtual environment (gitignored)
 ```
+
+
+## Recording IDs and release dates
+
+New raw snapshots retain the provider's stable track ID where it is available, a MusicBrainz recording ID when a high-confidence match is found, and the release date with its source and precision. Ambiguous or missing metadata stays blank. MusicBrainz lookup results are cached in `data/music_metadata_cache.json` and requests are rate-limited.
+
+The scheduled workflow also refreshes per-track Spotify history pages for IDs in the latest charts, then reruns the cohort. This lets the analysis use longer chart histories as ID-bearing snapshots accumulate. Same-artist, same-week candidate clusters of three or more tracks are flagged for separate review as possible multi-track releases; the data does not treat that flag as confirmed album membership.
 
 ---
 
