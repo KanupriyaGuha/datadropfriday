@@ -28,6 +28,12 @@ jobs:
       - name: Run pipeline
         run: python pipeline.py
 
+      - name: Refresh Spotify track histories
+        run: python backfill_spotify_history.py
+
+      - name: Rerun crossover cohort
+        run: python analyze_crossover.py
+
       - name: Commit and push outputs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

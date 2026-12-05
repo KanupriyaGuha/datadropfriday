@@ -1,0 +1,75 @@
+{
+  "generated_on": "2026-12-04",
+  "snapshot_count": 33,
+  "follow_up_snapshots": 4,
+  "warmup_snapshots": 4,
+  "snapshot_cohort": {
+    "mature": {
+      "candidates": 64,
+      "crossovers": 5,
+      "crossover_rate_pct": 7.8
+    },
+    "censored_candidates_after_warmup": 32,
+    "by_first_us_rank": [
+      {
+        "band": "1-10",
+        "candidates": 3,
+        "crossovers": 0,
+        "crossover_rate_pct": 0
+      },
+      {
+        "band": "11-25",
+        "candidates": 14,
+        "crossovers": 2,
+        "crossover_rate_pct": 14.3
+      },
+      {
+        "band": "26-50",
+        "candidates": 47,
+        "crossovers": 3,
+        "crossover_rate_pct": 6.4
+      }
+    ],
+    "by_us_chart_persistence": [
+      {
+        "band": "1",
+        "candidates": 38,
+        "crossovers": 1,
+        "crossover_rate_pct": 2.6
+      },
+      {
+        "band": "2-3",
+        "candidates": 14,
+        "crossovers": 0,
+        "crossover_rate_pct": 0
+      },
+      {
+        "band": "4-5",
+        "candidates": 12,
+        "crossovers": 4,
+        "crossover_rate_pct": 33.3
+      }
+    ],
+    "possible_multi_track_artist_week": {
+      "candidates": 19,
+      "crossovers": 0,
+      "crossover_rate_pct": 0
+    },
+    "other_candidates": {
+      "candidates": 45,
+      "crossovers": 5,
+      "crossover_rate_pct": 11.1
+    }
+  },
+  "extended_track_id_history_cohort": {
+    "status": "waiting_for_id_bearing_snapshots",
+    "candidate_tracks": 0,
+    "mature": {
+      "candidates": 0,
+      "crossovers": 0,
+      "crossover_rate_pct": null
+    }
+  },
+  "statement": "Songs that sustain a US top-50 presence were more likely to enter the Global top 50 in this archive, but the cohort is too small and title matching too limited to claim predictive power.",
+  "interpretation": "This rerun uses all 33 archived weekly snapshots. The older CSVs contain no Spotify track IDs, so this result still relies on exact title/artist matching. The weekly workflow will build a separate longer-history cohort as ID-bearing snapshots and Kworb track histories become available. Same-artist, same-week clusters of three or more candidates are flagged as possible multi-track releases, not confirmed albums."
+}
