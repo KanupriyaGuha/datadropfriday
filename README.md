@@ -92,8 +92,8 @@ Outputs saved to `outputs/`:
 ```
 datadropfriday/
 ├── pipeline.py          ← main pipeline (run every Thursday)
-├── data/                ← raw weekly CSVs (gitignored)
-├── outputs/             ← generated PNGs + JSON (gitignored)
+├── data/                ← weekly snapshots, metadata cache, Spotify histories
+├── outputs/             ← generated charts, reports, and cohort audit files
 ├── analyze_crossover.py ← reruns the US-to-global cohort
 ├── backfill_spotify_history.py ← refreshes Kworb history by Spotify track ID
 └── venv/                ← Python virtual environment (gitignored)
@@ -104,7 +104,7 @@ datadropfriday/
 
 New raw snapshots retain the provider's stable track ID where it is available, a MusicBrainz recording ID when a high-confidence match is found, and the release date with its source and precision. Ambiguous or missing metadata stays blank. MusicBrainz lookup results are cached in `data/music_metadata_cache.json` and requests are rate-limited.
 
-The scheduled workflow also refreshes per-track Spotify history pages for IDs in the latest charts, then reruns the cohort. This lets the analysis use longer chart histories as ID-bearing snapshots accumulate. Same-artist, same-week candidate clusters of three or more tracks are flagged for separate review as possible multi-track releases; the data does not treat that flag as confirmed album membership.
+The scheduled workflow also refreshes per-track Spotify history pages for IDs in the latest charts, then reruns the cohort. This lets the analysis use longer chart histories as ID-bearing snapshots accumulate. The existing archive predates these IDs, so the ID-backed cohort will initially cover only tracks captured in new snapshots; it is not a complete historical chart census. Same-artist, same-week candidate clusters of three or more tracks are flagged for separate review as possible multi-track releases; the data does not treat that flag as confirmed album membership.
 
 ---
 
