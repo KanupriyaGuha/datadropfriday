@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1ea">
+  <meta name="description" content="A clear, weekly read on what is moving in music — and where.">
+  <title>Data Drop Friday — The sound of now</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Data Drop Friday home">
+      <span class="brand-mark">D<span>·</span>F</span>
+      <span class="brand-name">DATA DROP<br>FRIDAY</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a class="active" href="#charts">The charts</a>
+      <a href="#about">How to read this</a>
+    </nav>
+    <div class="freshness"><span class="pulse"></span><span id="freshness-label">Loading archive…</span></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> MUSIC, IN MOTION</p>
+        <h1>The sound<br>of <em>now.</em></h1>
+        <p class="hero-deck">What is rising, where it is happening, and how far it has moved.</p>
+      </div>
+      <div class="hero-aside">
+        <span class="hero-index">01 / 04</span>
+        <p>Charts are a snapshot.<br>Momentum is the story.</p>
+        <div class="hero-orbit" aria-hidden="true"><span></span><i></i><b></b></div>
+      </div>
+    </section>
+
+    <section class="explorer" id="charts">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE WEEKLY SIGNAL</p>
+          <h2>Moving now<span class="green-dot">.</span></h2>
+        </div>
+        <p class="section-note">Explore chart positions, movement and recent history.</p>
+      </div>
+
+      <div class="toolbar">
+        <label class="select-wrap">
+          <span class="sr-only">Choose a chart</span>
+          <select id="chart-select">
+            <option value="spotify_global">Spotify · Global</option>
+            <option value="spotify_us">Spotify · United States</option>
+            <option value="apple_music">Apple Music · United States</option>
+            <option value="billboard">Billboard · United States</option>
+          </select>
+          <span class="select-arrow">⌄</span>
+        </label>
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <label class="sr-only" for="search-input">Search songs, artists, or albums</label>
+          <input id="search-input" type="search" placeholder="Find a song, artist or album">
+          <kbd>/</kbd>
+        </div>
+        <div class="view-toggle" role="group" aria-label="Filter chart movement">
+          <button class="filter-button active" data-filter="all">All 50</button>
+          <button class="filter-button" data-filter="climbing">Climbing</button>
+          <button class="filter-button" data-filter="new">New</button>
+        </div>
+      </div>
+
+      <div class="stat-grid" id="stat-grid" aria-live="polite"></div>
+
+      <div class="dashboard-grid">
+        <section class="chart-card" aria-label="Chart ranking">
+          <div class="card-topline">
+            <div><span class="card-kicker">LATEST SNAPSHOT</span><h3 id="chart-title">Spotify · Global</h3></div>
+            <span class="chart-date" id="chart-date">—</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th class="rank-head">#</th><th>Track</th><th>Album</th><th>Movement</th><th class="arrow-head"></th></tr></thead>
+              <tbody id="chart-rows"><tr><td colspan="5" class="loading-row">Loading chart archive…</td></tr></tbody>
+            </table>
+          </div>
+          <div class="table-foot"><span id="visible-count">—</span><span>Rank movement since the previous snapshot</span></div>
+        </section>
+
+        <aside class="detail-card" id="detail-panel" aria-live="polite">
+          <div class="detail-empty">Select a track to explore its recent run.</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="methodology" id="about">
+      <div class="method-number">THE FINE PRINT</div>
+      <div class="method-copy">
+        <h2>Movement, with context.</h2>
+        <p>Rank changes compare collected chart snapshots. They show chart position, not streaming counts. Snapshots are collected periodically, so this view is updated data, not a real-time feed.</p>
+      </div>
+      <div class="method-stamp">DATA<br>OVER<br>HYPE</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#"><span class="brand-mark">D<span>·</span>F</span><span class="brand-name">DATA DROP<br>FRIDAY</span></a>
+    <span>Music trends. By numbers.</span>
+    <span class="footer-right">A chart is a moment. A movement is a pattern.</span>
+  </footer>
+</body>
+</html>
