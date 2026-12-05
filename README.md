@@ -100,6 +100,18 @@ datadropfriday/
 ```
 
 
+## Interactive website
+
+A static chart explorer lives in `site/`. It compares the latest Spotify Global, Spotify US, Apple Music US, and Billboard snapshots; filters new entries and climbers; and shows a selected song's recent chart path and listening links. Album and release metadata appear only when a source supplies it.
+
+Regenerate its dataset locally with:
+
+```bash
+python build_web_data.py
+```
+
+The weekly pipeline refreshes `site/data.json` with new chart snapshots. The GitHub Pages workflow publishes the site after it is enabled in repository Pages settings.
+
 ## Recording IDs and release dates
 
 New raw snapshots retain the provider's stable track ID where it is available, a MusicBrainz recording ID when a high-confidence match is found, and the release date with its source and precision. Ambiguous or missing metadata stays blank. MusicBrainz lookup results are cached in `data/music_metadata_cache.json` and requests are rate-limited.
