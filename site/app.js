@@ -1,5 +1,10 @@
 const SOURCE_NAMES={spotify_global:"Spotify · Global",spotify_us:"Spotify · United States",apple_music:"Apple Music · United States",billboard:"Billboard · United States"};
-let data=null,source="spotify_global",filter="all",view="tracks",selectedKey=null,query="",watchlist=new Set(JSON.parse(localStorage.getItem("ddf-watchlist")||"[]"));
+let data=null,source="spotify_global",filter="all",view="tracks",selectedKey=null,query="";
+function readWatchlist(){
+ try{const value=JSON.parse(localStorage.getItem("ddf-watchlist")||"[]");return Array.isArray(value)?new Set(value):new Set();}
+ catch{return new Set();}
+}
+let watchlist=readWatchlist();
 const $=id=>document.getElementById(id);
 const normalize=s=>String(s||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 const snapshotsForSource=()=>data.snapshots.filter(s=>s.charts[source]&&s.charts[source].length);
@@ -140,7 +145,8 @@ function renderDetail(track){
 }
 function toggleWatch(key){
  if(watchlist.has(key))watchlist.delete(key);else watchlist.add(key);
- localStorage.setItem("ddf-watchlist",JSON.stringify([...watchlist]));$("watch-count").textContent=watchlist.size;
+ try{localStorage.setItem("ddf-watchlist",JSON.stringify([...watchlist]));}catch{}
+ $("watch-count").textContent=watchlist.size;
 }
 function render(){
  if(!data)return;
