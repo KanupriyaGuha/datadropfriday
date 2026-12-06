@@ -167,6 +167,10 @@ $("search-input").addEventListener("keydown",event=>{if(event.key==="Escape"){ev
 document.addEventListener("keydown",event=>{if(event.key==="/"&&document.activeElement!==$("search-input")){event.preventDefault();$("search-input").focus();}});
 const stage=$("hero-stage"),reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(stage&&!reduceMotion){stage.addEventListener("pointermove",event=>{const box=stage.getBoundingClientRect(),x=(event.clientX-box.left)/box.width-.5,y=(event.clientY-box.top)/box.height-.5;stage.style.setProperty("--tilt-x",(y*-9)+"deg");stage.style.setProperty("--tilt-y",(x*12-8)+"deg");});stage.addEventListener("pointerleave",()=>{stage.style.setProperty("--tilt-x","0deg");stage.style.setProperty("--tilt-y","-8deg");});}
-const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}}),{threshold:.12});
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+if("IntersectionObserver" in window){
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}}),{threshold:.12});
+ document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+}else{
+ document.querySelectorAll(".reveal").forEach(el=>el.classList.add("visible"));
+}
 start();
