@@ -102,7 +102,7 @@ datadropfriday/
 
 ## Interactive website
 
-A static chart explorer lives in `site/`. It compares the latest Spotify Global, Spotify US, Apple Music US, and Billboard snapshots; filters new entries and climbers; and shows a selected song's recent chart path and listening links. Album and release metadata appear only when a source supplies it.
+A branded chart explorer lives in `site/`. It compares Spotify Global, Spotify US, Apple Music US, and Billboard snapshots; explores songs, artists, and albums; filters new entries and climbers; and shows chart paths, cross-chart presence, listening links, and a browser-local watchlist. The hero uses the Data Drop Friday logo with a pointer-responsive 3D tilt. Album and release details appear only when a chart source supplies them. The original logo is preserved in `site/assets/`; cropped versions are used across the website.
 
 Regenerate its dataset locally with:
 
