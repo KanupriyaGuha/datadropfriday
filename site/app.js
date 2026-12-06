@@ -5,7 +5,8 @@ function readWatchlist(){
  catch{return new Set();}
 }
 let watchlist=readWatchlist();
-const $=id=>document.getElementById(id);
+const missingElement={textContent:"",innerHTML:"",addEventListener(){}};
+const $=id=>document.getElementById(id)||missingElement;
 const normalize=s=>String(s||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 const snapshotsForSource=()=>data.snapshots.filter(s=>s.charts[source]&&s.charts[source].length);
 const currentSnapshot=()=>snapshotsForSource().at(-1);
@@ -157,7 +158,7 @@ function render(){
 }
 async function start(){
  try{const response=await fetch("data.json",{cache:"no-store"});if(!response.ok)throw new Error("chart data unavailable");data=await response.json();render();}
- catch(error){$("freshness-label").textContent="DATA ERROR · "+error.name+" · "+error.message;$("chart-rows").innerHTML='<tr><td colspan="5" class="empty-chart">The chart archive could not be loaded. Try refreshing shortly.</td></tr>';}
+ catch(error){$("freshness-label").textContent="DATA UNAVAILABLE";$("chart-rows").innerHTML='<tr><td colspan="5" class="empty-chart">The chart archive could not be loaded. Try refreshing shortly.</td></tr>';}
 }
 $("chart-select").addEventListener("change",event=>{source=event.target.value;selectedKey=null;render();});
 $("search-input").addEventListener("input",event=>{query=event.target.value;render();});
