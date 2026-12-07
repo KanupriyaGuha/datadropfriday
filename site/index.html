@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js?v=20261206-7" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261207-1">
+  <script src="app.js?v=20261207-1" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -24,6 +24,7 @@
     </a>
     <nav class="nav-links" aria-label="Main navigation">
       <a href="#explore">Explore</a>
+      <a href="#activity">Activity</a>
       <a href="#signal">The signal</a>
       <a href="#about">Method</a>
     </nav>
@@ -34,7 +35,7 @@
     <section class="hero">
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> A LIVE READ ON MUSIC MOMENTUM</p>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> A ROLLING READ ON MUSIC MOMENTUM</p>
         <h1>The charts move.<br><em>We follow</em><br>the signal<span class="hero-period">.</span></h1>
         <p class="hero-deck">Find the songs picking up speed, see where they’re taking hold, and follow the story behind the rank.</p>
         <div class="hero-actions">
@@ -96,6 +97,7 @@
       <div class="explorer-shell reveal">
         <div class="explorer-top">
           <div class="explorer-label"><span class="live-dot"></span><span>CHART EXPLORER</span><span class="updated-label" id="freshness-label">Loading archive…</span></div>
+          <button class="refresh-button" id="refresh-data" type="button"><span aria-hidden="true">↻</span> Check for updates</button>
           <div class="control-row">
             <label class="select-wrap">
               <span class="sr-only">Choose chart and market</span>
@@ -139,6 +141,31 @@
         </div>
         <div class="explorer-footnote"><span>↗ LISTEN OUTSIDE THE CHART</span><span>Movement compares collected snapshots, not streams.</span></div>
       </div>
+    </section>
+
+    <section class="activity-section section-pad" id="activity">
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow">THE LATEST DROP</p>
+          <h2>What just changed<span class="lime-dot">?</span></h2>
+        </div>
+        <div class="section-intro">The archive rolls forward<br><em>with each weekly snapshot.</em></div>
+      </div>
+      <div class="activity-intro reveal">
+        <span class="activity-pulse" aria-hidden="true"></span>
+        <p id="activity-summary">Comparing the latest collected charts with their previous snapshots…</p>
+        <span class="activity-cadence">WEEKLY ARCHIVE · CHECKS FOR UPDATES EVERY 15 MIN</span>
+      </div>
+      <div class="activity-toolbar reveal" role="group" aria-label="Filter chart activity">
+        <button class="activity-filter active" data-activity-filter="all">All activity</button>
+        <button class="activity-filter" data-activity-filter="new">New entries</button>
+        <button class="activity-filter" data-activity-filter="climbers">Biggest climbs</button>
+        <button class="activity-filter" data-activity-filter="watchlist">Watchlist <span id="activity-watch-count">0</span></button>
+      </div>
+      <div class="activity-feed reveal" id="activity-feed" aria-live="polite">
+        <article class="activity-empty">Loading the latest chart movement…</article>
+      </div>
+      <p class="activity-method">Each item compares collected chart snapshots. A rank move reflects position, not streams or audience size.</p>
     </section>
 
     <section class="signal-section section-pad" id="signal">
