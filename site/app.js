@@ -1,5 +1,5 @@
 const SOURCE_NAMES={spotify_global:"Spotify · Global",spotify_us:"Spotify · United States",apple_music:"Apple Music · United States",billboard:"Billboard · United States"};
-let data=null,source="spotify_global",filter="all",view="tracks",selectedKey=null,query="";
+let data=null,source="spotify_global",filter="all",view="tracks",selectedKey=null,query="",activityFilter="all";
 function readWatchlist(){
  try{const value=JSON.parse(localStorage.getItem("ddf-watchlist")||"[]");return Array.isArray(value)?new Set(value):new Set();}
  catch{return new Set();}
@@ -134,33 +134,83 @@ function renderDetail(track){
   const meta=metadataFor(track),prior=previousSnapshot(),move=rankMovement(track,prior),recent=snapshotsForSource().slice(-4),appearances=recent.reduce((n,s)=>n+(findEquivalent(s.charts[source]||[],track)?1:0),0);
   const spotifyUrl=track.source.startsWith("spotify_")&&track.trackId?"https://open.spotify.com/track/"+encodeURIComponent(track.trackId):"https://open.spotify.com/search/"+encodeURIComponent(track.title+" "+track.artist);
   const appleUrl=track.source==="apple_music"&&track.trackId?"https://music.apple.com/us/song/"+encodeURIComponent(track.trackId):"https://music.apple.com/us/search?term="+encodeURIComponent(track.title+" "+track.artist);
-  $("detail-panel").innerHTML='<div class="detail-top"><button class="detail-action '+(saved?"saved":"")+'" data-watch="'+encodeURIComponent(track.key)+'" aria-label="'+(saved?"Remove from":"Add to")+' watchlist">'+(saved?"♥":"♡")+'</button><div class="detail-kind">SONG FILE / #'+String(track.rank).padStart(2,"0")+' · '+esc(SOURCE_NAMES[source])+'</div><h3 class="detail-title">'+esc(track.title)+'</h3><div class="detail-artist">'+esc(track.artist)+'</div></div><div class="detail-content"><div class="detail-links"><a class="listen-link" href="'+esc(spotifyUrl)+'" target="_blank" rel="noopener">↗ Spotify</a><a class="listen-link" href="'+esc(appleUrl)+'" target="_blank" rel="noopener">↗ Apple Music</a></div><div class="metadata-row"><div><div class="metadata-label">Album</div><div class="metadata-value">'+esc(meta.album||"Not listed by available chart sources")+'</div></div><div><div class="metadata-label">Release date</div><div class="metadata-value">'+(meta.releaseDate?formatDate(meta.releaseDate):"Not available")+'</div></div><div><div class="metadata-label">Current movement</div><div class="metadata-value">'+(move===null?"New in this snapshot":move>0?"↑ "+move+" places":move<0?"↓ "+Math.abs(move)+" places":"No rank change")+'</div></div><div><div class="metadata-label">Recent presence</div><div class="metadata-value">'+appearances+" of "+recent.length+" snapshots"+'</div></div></div><div class="detail-subhead"><h4>Chart path</h4><span>12 SNAPSHOTS · HIGHER IS BETTER</span></div>'+sparkline(track)+'<div class="detail-subhead"><h4>Where it appears</h4><span>LAST SNAPSHOT</span></div>'+trackMarkets(track,"tracks")+'</div>';
+  $("detail-panel").innerHTML='<div class="detail-top"><button class="detail-action '+(saved?"saved":"")+'" data-watch="'+encodeURIComponent(track.key)+'" aria-label="'+(saved?"Remove from":"Add to")+' watchlist">'+(saved?"♥":"♡")+'</button><div class="detail-kind">SONG FILE / #'+String(track.rank).padStart(2,"0")+' · '+esc(SOURCE_NAMES[source])+'</div><h3 class="detail-title">'+esc(track.title)+'</h3><div class="detail-artist">'+esc(track.artist)+'</div></div><div class="detail-content"><div class="detail-links"><a class="listen-link" href="'+esc(spotifyUrl)+'" target="_blank" rel="noopener">↗ Spotify</a><a class="listen-link" href="'+esc(appleUrl)+'" target="_blank" rel="noopener">↗ Apple Music</a><button class="listen-link share-link" type="button" data-share-key="'+encodeURIComponent(track.key)+'" data-share-view="tracks">↗ Share</button></div><div class="metadata-row"><div><div class="metadata-label">Album</div><div class="metadata-value">'+esc(meta.album||"Not listed by available chart sources")+'</div></div><div><div class="metadata-label">Release date</div><div class="metadata-value">'+(meta.releaseDate?formatDate(meta.releaseDate):"Not available")+'</div></div><div><div class="metadata-label">Current movement</div><div class="metadata-value">'+(move===null?"New in this snapshot":move>0?"↑ "+move+" places":move<0?"↓ "+Math.abs(move)+" places":"No rank change")+'</div></div><div><div class="metadata-label">Recent presence</div><div class="metadata-value">'+appearances+" of "+recent.length+" snapshots"+'</div></div></div><div class="detail-subhead"><h4>Chart path</h4><span>12 SNAPSHOTS · HIGHER IS BETTER</span></div>'+sparkline(track)+'<div class="detail-subhead"><h4>Where it appears</h4><span>LAST SNAPSHOT</span></div>'+trackMarkets(track,"tracks")+'</div>';
  }else{
   const kindName=track.kind==="artists"?"artist":"album",best=track.tracks?.[0];
   const url="https://open.spotify.com/search/"+encodeURIComponent((track.title+" "+(track.kind==="albums"?"album":"")).trim());
   const totalTracks=track.tracks?.length||0;
   const summary=track.kind==="artists"?track.title+" has "+totalTracks+" track"+(totalTracks===1?"":"s")+" on this chart snapshot; its best position is #"+track.rank+".":"This album has "+totalTracks+" charted track"+(totalTracks===1?"":"s")+" on the selected chart; its best position is #"+track.rank+".";
-  $("detail-panel").innerHTML='<div class="detail-top"><button class="detail-action '+(saved?"saved":"")+'" data-watch="'+encodeURIComponent(track.key)+'" aria-label="'+(saved?"Remove from":"Add to")+' watchlist">'+(saved?"♥":"♡")+'</button><div class="detail-kind">'+kindName.toUpperCase()+' FILE · '+esc(SOURCE_NAMES[source])+'</div><h3 class="detail-title">'+esc(track.title)+'</h3><div class="detail-artist">'+(track.kind==="albums"?esc(track.artist):totalTracks+" tracks in chart")+'</div></div><div class="detail-content"><p class="entity-summary">'+esc(summary)+'</p><div class="detail-links"><a class="listen-link" href="'+esc(url)+'" target="_blank" rel="noopener">↗ Find on Spotify</a></div><div class="metadata-row"><div><div class="metadata-label">Best position</div><div class="metadata-value">#'+track.rank+'</div></div><div><div class="metadata-label">Rank movement</div><div class="metadata-value">'+(track.movement===null?"New":track.movement>0?"↑ "+track.movement:track.movement<0?"↓ "+Math.abs(track.movement):"Unchanged")+'</div></div></div><div class="detail-subhead"><h4>Chart presence</h4><span>LAST SNAPSHOT</span></div>'+trackMarkets(track,track.kind)+'<div class="detail-subhead"><h4>Tracks on the chart</h4><span>'+totalTracks+' TRACKS</span></div>'+entityTracks(track)+'</div>';
+  $("detail-panel").innerHTML='<div class="detail-top"><button class="detail-action '+(saved?"saved":"")+'" data-watch="'+encodeURIComponent(track.key)+'" aria-label="'+(saved?"Remove from":"Add to")+' watchlist">'+(saved?"♥":"♡")+'</button><div class="detail-kind">'+kindName.toUpperCase()+' FILE · '+esc(SOURCE_NAMES[source])+'</div><h3 class="detail-title">'+esc(track.title)+'</h3><div class="detail-artist">'+(track.kind==="albums"?esc(track.artist):totalTracks+" tracks in chart")+'</div></div><div class="detail-content"><p class="entity-summary">'+esc(summary)+'</p><div class="detail-links"><a class="listen-link" href="'+esc(url)+'" target="_blank" rel="noopener">↗ Find on Spotify</a><button class="listen-link share-link" type="button" data-share-key="'+encodeURIComponent(track.key)+'" data-share-view="'+track.kind+'">↗ Share</button></div><div class="metadata-row"><div><div class="metadata-label">Best position</div><div class="metadata-value">#'+track.rank+'</div></div><div><div class="metadata-label">Rank movement</div><div class="metadata-value">'+(track.movement===null?"New":track.movement>0?"↑ "+track.movement:track.movement<0?"↓ "+Math.abs(track.movement):"Unchanged")+'</div></div></div><div class="detail-subhead"><h4>Chart presence</h4><span>LAST SNAPSHOT</span></div>'+trackMarkets(track,track.kind)+'<div class="detail-subhead"><h4>Tracks on the chart</h4><span>'+totalTracks+' TRACKS</span></div>'+entityTracks(track)+'</div>';
  }
- document.querySelectorAll("[data-watch]").forEach(button=>button.addEventListener("click",event=>{event.stopPropagation();toggleWatch(decodeURIComponent(button.dataset.watch));const fresh=rawRows().find(row=>row.key===selectedKey)||rowsForDisplay().find(row=>row.key===selectedKey);renderStats();renderTable();renderDetail(fresh);}));
+ document.querySelectorAll("[data-watch]").forEach(button=>button.addEventListener("click",event=>{event.stopPropagation();toggleWatch(decodeURIComponent(button.dataset.watch));const fresh=rawRows().find(row=>row.key===selectedKey)||rowsForDisplay().find(row=>row.key===selectedKey);renderStats();renderActivity();renderTable();renderDetail(fresh);}));
+ document.querySelectorAll("[data-share-key]").forEach(button=>button.addEventListener("click",event=>{event.stopPropagation();shareChartItem(decodeURIComponent(button.dataset.shareKey),button.dataset.shareView);}));
+}
+async function shareChartItem(key,kind){
+ const item=rawRows().find(row=>row.key===key),params=new URLSearchParams({source:source,view:kind,track:key}),url=location.origin+location.pathname+"?"+params.toString()+"#explore";
+ const title=item?.title||"Data Drop Friday chart signal",text=item?(item.kind==="tracks"?item.title+" by "+item.artist+" · "+SOURCE_NAMES[source]:item.title+" on "+SOURCE_NAMES[source]):"Explore this chart signal on Data Drop Friday.";
+ try{if(navigator.share)await navigator.share({title:"Data Drop Friday · "+title,text,url});else{await navigator.clipboard.writeText(url);$("freshness-label").textContent="SHARE LINK COPIED";}}catch(error){if(error?.name!=="AbortError")$("freshness-label").textContent="SHARE LINK COULD NOT BE COPIED";}
 }
 function toggleWatch(key){
  if(watchlist.has(key))watchlist.delete(key);else watchlist.add(key);
  try{localStorage.setItem("ddf-watchlist",JSON.stringify([...watchlist]));}catch{}
  $("watch-count").textContent=watchlist.size;
 }
+function latestSnapshotFor(name){return [...data.snapshots].reverse().find(s=>s.charts[name]&&s.charts[name].length)||null;}
+function previousFor(name,current){const snapshots=data.snapshots.filter(s=>s.charts[name]&&s.charts[name].length);const index=snapshots.findIndex(s=>s.date===current?.date);return index>0?snapshots[index-1]:null;}
+function activityEntries(){
+ const entries=[];
+ Object.keys(SOURCE_NAMES).forEach(name=>{
+  const current=latestSnapshotFor(name);if(!current)return;
+  const previous=previousFor(name,current),rows=current.charts[name]||[],old=previous?.charts[name]||[];
+  rows.filter(track=>!findEquivalent(old,track)).slice(0,3).forEach(track=>entries.push({type:"new",track,source:name,date:current.date,movement:null}));
+  rows.map(track=>({track,movement:(findEquivalent(old,track)?.rank??track.rank)-track.rank})).filter(item=>item.movement>0).sort((x,y)=>y.movement-x.movement).slice(0,3).forEach(item=>entries.push({type:"climb",track:item.track,source:name,date:current.date,movement:item.movement}));
+ });
+ return entries.sort((x,y)=>(y.movement||0)-(x.movement||0)||x.track.rank-y.track.rank);
+}
+function renderActivity(){
+ const all=activityEntries(),entries=activityFilter==="all"?all:activityFilter==="new"?all.filter(x=>x.type==="new"):activityFilter==="climbers"?all.filter(x=>x.type==="climb"):all.filter(x=>watchlist.has(x.track.key));
+ const news=all.filter(x=>x.type==="new").length,climbs=all.filter(x=>x.type==="climb").length;
+ $("activity-watch-count").textContent=watchlist.size;
+ $("activity-summary").textContent=all.length?news+" new-entry signals and "+climbs+" upward moves across the latest available chart snapshots.":"No new entries or upward moves in the latest available snapshots.";
+ if(!entries.length){$("activity-feed").innerHTML='<article class="activity-empty">'+(activityFilter==="watchlist"?"Save songs in your watchlist to follow their next chart move.":"No activity in this view yet. Check back after the next chart snapshot.")+'</article>';return;}
+ $("activity-feed").innerHTML=entries.slice(0,12).map(item=>'<button class="activity-item '+(item.type==="new"?"is-new":"is-climb")+'" type="button" data-activity-source="'+item.source+'" data-activity-key="'+esc(item.track.key)+'"><span class="activity-rank">'+(item.type==="new"?"NEW":"↑ "+item.movement)+'</span><span class="activity-copy"><strong>'+esc(item.track.title)+'</strong><small>'+esc(item.track.artist)+'</small></span><span class="activity-source"><b>'+esc(SOURCE_NAMES[item.source])+'</b><small>'+shortDate(item.date)+' · #'+item.track.rank+'</small></span><span class="activity-open" aria-hidden="true">↗</span></button>').join("");
+}
 function render(){
  if(!data)return;
- renderStats();$("chart-title").textContent=SOURCE_NAMES[source]||"Chart";$("chart-date").textContent=currentSnapshot()?formatDate(currentSnapshot().date):"No snapshots";
+ renderStats();renderActivity();$("chart-title").textContent=SOURCE_NAMES[source]||"Chart";$("chart-date").textContent=currentSnapshot()?formatDate(currentSnapshot().date):"No snapshots";
  const rows=rowsForDisplay(),chosen=rows.find(x=>x.key===selectedKey)||rows[0];
  selectedKey=chosen?.key||null;renderTable();renderDetail(chosen);
  $("freshness-label").textContent="SNAPSHOT · "+shortDate(data.updatedAt).toUpperCase();$("watch-count").textContent=watchlist.size;
 }
+function applySharedView(){
+ const params=new URLSearchParams(location.search),requestedSource=params.get("source"),requestedView=params.get("view"),requestedKey=params.get("track");
+ if(requestedSource&&SOURCE_NAMES[requestedSource]){source=requestedSource;$("chart-select").value=source;}
+ if(["tracks","artists","albums"].includes(requestedView)){view=requestedView;document.querySelectorAll(".entity-tab").forEach(button=>button.classList.toggle("active",button.dataset.view===view));}
+ if(requestedKey)selectedKey=requestedKey;
+}
+async function refreshArchive(initial=false){
+ const button=$("refresh-data"),before=data?.generatedAt+"|"+data?.updatedAt+"|"+data?.snapshotCount;
+ if(button)button.disabled=true;
+ if(button&&!initial)button.innerHTML='<span aria-hidden="true">↻</span> Checking…';
+ try{
+  const response=await fetch("data.json?check="+Date.now(),{cache:"no-store"});if(!response.ok)throw new Error("chart data unavailable");
+  const next=await response.json(),after=next.generatedAt+"|"+next.updatedAt+"|"+next.snapshotCount,changed=!!data&&before!==after;
+  data=next;if(initial)applySharedView();render();
+  if(!initial){$("freshness-label").textContent=changed?"NEW DROP · "+shortDate(data.updatedAt).toUpperCase():"CHECKED · "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});if(button)button.innerHTML=changed?'<span aria-hidden="true">✓</span> New drop found':'<span aria-hidden="true">✓</span> Archive is current';}
+ }catch(error){
+  if(initial){$("freshness-label").textContent="DATA UNAVAILABLE";$("chart-rows").innerHTML='<tr><td colspan="5" class="empty-chart">The chart archive could not be loaded. Try refreshing shortly.</td></tr>';$("activity-feed").innerHTML='<article class="activity-empty">The chart archive could not be loaded. Try again shortly.</article>';}
+  else{$("freshness-label").textContent="CHECK FAILED · SHOWING SAVED ARCHIVE";if(button)button.innerHTML='<span aria-hidden="true">↻</span> Try again';}
+ }finally{if(button)button.disabled=false;}
+}
 async function start(){
- try{const response=await fetch("data.json",{cache:"no-store"});if(!response.ok)throw new Error("chart data unavailable");data=await response.json();render();}
- catch(error){$("freshness-label").textContent="DATA UNAVAILABLE";$("chart-rows").innerHTML='<tr><td colspan="5" class="empty-chart">The chart archive could not be loaded. Try refreshing shortly.</td></tr>';}
+ await refreshArchive(true);
+ window.setInterval(()=>{if(!document.hidden)refreshArchive(false);},15*60*1000);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshArchive(false);});
 }
 $("chart-select").addEventListener("change",event=>{source=event.target.value;selectedKey=null;render();});
+$("refresh-data").addEventListener("click",()=>refreshArchive(false));
+document.querySelectorAll(".activity-filter").forEach(button=>button.addEventListener("click",()=>{document.querySelector(".activity-filter.active")?.classList.remove("active");button.classList.add("active");activityFilter=button.dataset.activityFilter;renderActivity();}));
+document.addEventListener("click",event=>{const item=event.target.closest("[data-activity-source]");if(!item)return;source=item.dataset.activitySource;view="tracks";filter="all";$("chart-select").value=source;document.querySelectorAll(".entity-tab").forEach(button=>button.classList.toggle("active",button.dataset.view==="tracks"));document.querySelectorAll(".filter-button").forEach(button=>button.classList.toggle("active",button.dataset.filter==="all"));selectedKey=item.dataset.activityKey;render();document.getElementById("explore").scrollIntoView({behavior:reduceMotion?"auto":"smooth"});});
 $("search-input").addEventListener("input",event=>{query=event.target.value;render();});
 document.querySelectorAll(".filter-button").forEach(button=>button.addEventListener("click",()=>{document.querySelector(".filter-button.active")?.classList.remove("active");button.classList.add("active");filter=button.dataset.filter;render();}));
 document.querySelectorAll(".entity-tab").forEach(button=>button.addEventListener("click",()=>{document.querySelector(".entity-tab.active")?.classList.remove("active");button.classList.add("active");view=button.dataset.view;filter="all";document.querySelectorAll(".filter-button").forEach(x=>x.classList.toggle("active",x.dataset.filter==="all"));selectedKey=null;render();}));
